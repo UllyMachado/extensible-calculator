@@ -4,6 +4,7 @@ import '../../domain/operation.dart';
 import '../../domain/operations_registry.dart';
 import '../../logic/calculator_engine.dart';
 import 'operation_button.dart';
+import 'bhaskara_input_dialog.dart';
 
 class CalculatorGrid extends StatelessWidget {
   const CalculatorGrid({super.key});
@@ -21,69 +22,105 @@ class CalculatorGrid extends StatelessWidget {
         .toList();
 
     return Column(
-      mainAxisSize: MainAxisSize.min,
       children: [
-        // Main Pad
-        GridView.count(
-          shrinkWrap: true,
-          physics: const NeverScrollableScrollPhysics(),
-          crossAxisCount: 4,
-          childAspectRatio: 4.0,
-          padding: const EdgeInsets.all(4),
-          children: [
-            OperationButton(text: '7', onPressed: () => engine.addDigit(7)),
-            OperationButton(text: '8', onPressed: () => engine.addDigit(8)),
-            OperationButton(text: '9', onPressed: () => engine.addDigit(9)),
-            OperationButton(
-              text: 'C',
-              color: Colors.orange[300],
-              onPressed: engine.onClearPressed,
-            ),
-
-            OperationButton(text: '4', onPressed: () => engine.addDigit(4)),
-            OperationButton(text: '5', onPressed: () => engine.addDigit(5)),
-            OperationButton(text: '6', onPressed: () => engine.addDigit(6)),
-            _buildOpButton(engine, basicOps, '+'),
-
-            OperationButton(text: '1', onPressed: () => engine.addDigit(1)),
-            OperationButton(text: '2', onPressed: () => engine.addDigit(2)),
-            OperationButton(text: '3', onPressed: () => engine.addDigit(3)),
-            _buildOpButton(engine, basicOps, '-'),
-
-            OperationButton(text: '0', onPressed: () => engine.addDigit(0)),
-            _buildOpButton(engine, basicOps, '×'),
-            _buildOpButton(engine, basicOps, '÷'),
-            OperationButton(
-              text: '=',
-              color: Colors.blue[300],
-              onPressed: engine.onEqualsPressed,
-            ),
-          ],
-        ),
-
-        if (extraOps.isNotEmpty) ...[
-          const Divider(height: 1),
-          Padding(
-            padding: const EdgeInsets.symmetric(vertical: 2),
-            child: Wrap(
-              spacing: 4,
-              runSpacing: 4,
-              alignment: WrapAlignment.center,
-              children: extraOps.map((op) {
-                return SizedBox(
-                  width: 45,
-                  height: 35,
-                  child: OperationButton(
-                    text: op.symbol,
-                    color: Colors.grey[300],
-                    onPressed: () => engine.onOperationPressed(op),
+        // Extra Operations including Bhaskara
+        Padding(
+          padding: const EdgeInsets.symmetric(vertical: 4, horizontal: 4),
+          child: Row(
+            children: [
+              ...extraOps.map((op) {
+                return Expanded(
+                  child: Container(
+                    height: 48,
+                    padding: const EdgeInsets.only(right: 2),
+                    child: OperationButton(
+                      text: op.symbol,
+                      color: const Color(0xFF687E8C),
+                      onPressed: () => engine.onOperationPressed(op),
+                    ),
                   ),
                 );
-              }).toList(),
-            ),
+              }),
+              Expanded(
+                child: Container(
+                  height: 48,
+                  padding: const EdgeInsets.only(left: 2),
+                  child: OperationButton(
+                    text: 'Bhaskara',
+                    color: const Color(0xFF687E8C),
+                    onPressed: () {
+                      showDialog(
+                        context: context,
+                        builder: (context) => const BhaskaraInputDialog(),
+                      );
+                    },
+                  ),
+                ),
+              ),
+            ],
           ),
-        ],
+        ),
+        const Divider(height: 1),
+
+        // Main Pad
+        Expanded(
+          flex: 4, // Flexible relative to extraOps
+          child: Column(
+            children: [
+              _buildRow([
+                _buildButton(engine, '7'),
+                _buildButton(engine, '8'),
+                _buildButton(engine, '9'),
+                _buildButton(engine, 'C', color: const Color(0xFF687E8C), action: engine.onClearPressed),
+              ]),
+              _buildRow([
+                _buildButton(engine, '4'),
+                _buildButton(engine, '5'),
+                _buildButton(engine, '6'),
+                _buildOpButton(engine, basicOps, '+'),
+              ]),
+              _buildRow([
+                _buildButton(engine, '1'),
+                _buildButton(engine, '2'),
+                _buildButton(engine, '3'),
+                _buildOpButton(engine, basicOps, '-'),
+              ]),
+              _buildRow([
+                _buildButton(engine, '0'),
+                _buildOpButton(engine, basicOps, '×'),
+                _buildOpButton(engine, basicOps, '÷'),
+                _buildButton(engine, '=', color: const Color(0xFF2E4959), action: engine.onEqualsPressed),
+              ]),
+            ],
+          ),
+        ),
       ],
+    );
+  }
+
+  Widget _buildRow(List<Widget> children) {
+    return Expanded(
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: children,
+      ),
+    );
+  }
+
+  Widget _buildButton(
+    CalculatorEngine engine,
+    String text, {
+    Color? color,
+    VoidCallback? action,
+  }) {
+    // Default color for number buttons
+    final btnColor = color ?? const Color(0xFF012340);
+    return Expanded(
+      child: OperationButton(
+        text: text,
+        color: btnColor,
+        onPressed: action ?? () => engine.addDigit(int.parse(text)),
+      ),
     );
   }
 
@@ -99,10 +136,12 @@ class CalculatorGrid extends StatelessWidget {
       op = null;
     }
 
-    return OperationButton(
-      text: symbol,
-      color: Colors.grey[400],
-      onPressed: () => op != null ? engine.onOperationPressed(op) : null,
+    return Expanded(
+      child: OperationButton(
+        text: symbol,
+        color: const Color(0xFF2E4959),
+        onPressed: () => op != null ? engine.onOperationPressed(op) : null,
+      ),
     );
   }
 }

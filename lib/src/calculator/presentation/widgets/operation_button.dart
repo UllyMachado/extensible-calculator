@@ -17,12 +17,17 @@ class OperationButton extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.all(2.0),
       child: ElevatedButton(
-        style: ElevatedButton.styleFrom(
-          backgroundColor: color ?? Colors.grey[200],
-          foregroundColor: Colors.black,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-          textStyle: const TextStyle(fontSize: 16),
-          padding: EdgeInsets.zero,
+        style: ButtonStyle(
+          backgroundColor: WidgetStateProperty.all(color ?? Colors.grey[200]),
+          foregroundColor: WidgetStateProperty.resolveWith<Color>((states) {
+            if (states.contains(WidgetState.hovered)) {
+              return const Color(0xFFF26A4B);
+            }
+            return const Color(0xFFF2F2F2);
+          }),
+          shape: WidgetStateProperty.all(RoundedRectangleBorder(borderRadius: BorderRadius.circular(8))),
+          textStyle: WidgetStateProperty.all(const TextStyle(fontSize: 32)),
+          padding: WidgetStateProperty.all(EdgeInsets.zero),
         ),
         onPressed: onPressed,
         child: Text(text),

@@ -12,9 +12,28 @@ class CalculatorDisplay extends StatelessWidget {
         return Container(
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
           alignment: Alignment.bottomRight,
-          child: Text(
-            engine.state.display,
-            style: const TextStyle(fontSize: 28, fontWeight: FontWeight.bold),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.end,
+            children: [
+              if (engine.state.history.isNotEmpty)
+                FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: Alignment.centerRight,
+                  child: Text(
+                    engine.state.history,
+                    style: const TextStyle(fontSize: 24, color: Color(0xFF687E8C)),
+                  ),
+                ),
+              FittedBox(
+                fit: BoxFit.scaleDown,
+                alignment: Alignment.bottomRight,
+                child: Text(
+                  engine.state.display,
+                  style: const TextStyle(fontSize: 64, fontWeight: FontWeight.bold, color: Color(0xFFF2F2F2)),
+                ),
+              ),
+            ],
           ),
         );
       },

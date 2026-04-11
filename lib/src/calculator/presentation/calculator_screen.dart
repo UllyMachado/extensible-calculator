@@ -10,21 +10,18 @@ class CalculatorScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         title: const Text(
-          'Extensible Calculator',
+          'Calculadora Extensível',
           style: TextStyle(fontSize: 16),
         ),
-        backgroundColor: Colors.blueGrey,
         toolbarHeight: 35,
       ),
       body: const SafeArea(
-        child: SingleChildScrollView(
-          child: Column(
-            children: [
-              CalculatorDisplay(),
-              Divider(height: 1),
-              CalculatorGrid(),
-            ],
-          ),
+        child: Column(
+          children: [
+            Expanded(flex: 1, child: CalculatorDisplay()),
+            const Divider(height: 1),
+            const Expanded(flex: 3, child: CalculatorGrid()),
+          ],
         ),
       ),
     );

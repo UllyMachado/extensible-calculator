@@ -14,11 +14,11 @@ void main() {
   
   final result = BhaskaraSolver.solve(a: 1, b: -3, c: 2);
   
-  if (result.type == RootsType.TwoRealRoots) {
+  if (result.type == RootsType.twoRealRoots) {
     print('Roots are: ${result.root1} and ${result.root2}');
-  } else if (result.type == RootsType.OneRealRoot) {
+  } else if (result.type == RootsType.oneRealRoot) {
     print('Single root is: ${result.root1}');
-  } else if (result.type == RootsType.NoRealRoots) {
+  } else if (result.type == RootsType.noRealRoots) {
     print('The equation has no real roots.');
   }
 }
